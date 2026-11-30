@@ -7,259 +7,235 @@
 <meta name="description" content="Terry Quach — software developer interested in AI, basketball coach, and League of Legends esports coach and player.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0b0d14;
-    --bg-2: #11141e;
-    --card: rgba(255,255,255,0.035);
-    --card-hover: rgba(255,255,255,0.06);
-    --border: rgba(255,255,255,0.08);
     --text: #e8eaf2;
-    --muted: #9aa0b4;
+    --muted: #8a90a6;
+    --dim: #4a4f63;
+    --line: rgba(255,255,255,0.1);
     --accent: #7c8cff;
     --accent-2: #ff8a5c;
     --accent-3: #4fd1c5;
-    --radius: 18px;
-    --max: 1080px;
+    --max: 1160px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
-  /* soft background glow */
-  body::before {
-    content: ""; position: fixed; inset: -20vh -20vw auto auto; width: 70vw; height: 70vw;
-    background: radial-gradient(closest-side, rgba(124,140,255,0.16), transparent 70%);
-    pointer-events: none; z-index: -1;
-  }
+  /* film grain for texture */
   body::after {
-    content: ""; position: fixed; left: -25vw; bottom: -30vh; width: 70vw; height: 70vw;
-    background: radial-gradient(closest-side, rgba(255,138,92,0.10), transparent 70%);
-    pointer-events: none; z-index: -1;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   a { color: inherit; text-decoration: none; }
-  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.02em; line-height: 1.15; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.03em; line-height: 1.05; font-weight: 600; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
   /* nav */
   nav {
-    position: sticky; top: 0; z-index: 10;
+    position: sticky; top: 0; z-index: 40;
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    background: rgba(11,13,20,0.7); border-bottom: 1px solid var(--border);
+    background: rgba(11,13,20,0.65); border-bottom: 1px solid var(--line);
+    transition: transform .45s cubic-bezier(.2,.7,.2,1);
   }
+  nav.hide { transform: translateY(-100%); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 1.1rem; }
   .logo span { color: var(--accent); }
-  nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.92rem; color: var(--muted); }
+  nav ul { display: flex; gap: 30px; list-style: none; font-size: 0.88rem; color: var(--muted); }
+  nav ul a { position: relative; }
+  nav ul a span { font-family: "Space Grotesk"; color: var(--dim); margin-right: 6px; font-size: .78rem; }
   nav ul a:hover { color: var(--text); }
-  @media (max-width: 720px) { nav ul { display: none; } }
+  @media (max-width: 760px) { nav ul { display: none; } }
 
   /* hero */
-  .hero { padding: 110px 0 90px; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.82rem; color: var(--muted); border: 1px solid var(--border);
-    padding: 6px 14px; border-radius: 999px; background: var(--card);
-  }
+  .hero { min-height: calc(100vh - 64px); display: flex; align-items: center; position: relative; padding: 80px 0; }
+  .hero .wrap { width: 100%; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 12px var(--accent-3); }
-  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); margin: 22px 0 18px; }
+  .hero h1 { font-size: clamp(2.8rem, 7.5vw, 6rem); margin: 24px 0 26px; }
+  .hero h1 .h1a { display: block; }
   .grad {
+    display: inline-block; padding-bottom: .08em;
     background: linear-gradient(100deg, var(--accent) 0%, #b38cff 45%, var(--accent-2) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 620px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 36px; }
-  .tag {
-    font-size: 0.85rem; padding: 6px 14px; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--card);
-  }
+  .hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 600px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 38px; font-size: .92rem; color: var(--muted); }
+  .tag::before { content: "↳ "; color: var(--accent); }
   .btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem;
-    padding: 12px 22px; border-radius: 12px; transition: transform .15s, background .15s, border-color .15s;
-    border: 1px solid var(--border); cursor: pointer; font-family: inherit; color: var(--text); background: var(--card);
+    padding: 13px 24px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--text); cursor: pointer; font-family: inherit; transition: background .2s, border-color .2s, translate .2s;
   }
-  .btn:hover { transform: translateY(-2px); background: var(--card-hover); }
-  .btn.primary { background: linear-gradient(100deg, var(--accent), #9b7cff); border-color: transparent; color: #fff; }
+  .btn:hover { border-color: var(--text); translate: 0 -2px; }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn.primary:hover { background: #fff; }
   .btn svg { width: 18px; height: 18px; }
-
-  /* sections */
-  section { padding: 80px 0; }
-  .section-head { margin-bottom: 40px; }
-  .kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  .section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin-top: 8px; }
-  .section-head p { color: var(--muted); max-width: 620px; margin-top: 10px; }
-
-  .grid { display: grid; gap: 20px; }
-  .grid.c2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .grid.c3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 28px; transition: transform .2s, background .2s, border-color .2s;
-    position: relative; overflow: hidden;
-  }
-  a.card:hover, .card.hover:hover { transform: translateY(-4px); background: var(--card-hover); border-color: rgba(124,140,255,0.35); }
-  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: 0.96rem; }
-  .icon {
-    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-    margin-bottom: 18px; font-size: 1.35rem;
-    background: rgba(124,140,255,0.12); border: 1px solid rgba(124,140,255,0.25);
-  }
-  .icon.orange { background: rgba(255,138,92,0.12); border-color: rgba(255,138,92,0.3); }
-  .icon.teal { background: rgba(79,209,197,0.12); border-color: rgba(79,209,197,0.3); }
-
-  /* how I work */
-  .principles .card .num { font-family: "Space Grotesk"; color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; display: block; }
-
-  /* resume timeline */
-  .timeline { position: relative; padding-left: 28px; }
-  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), transparent); }
-  .job { position: relative; margin-bottom: 26px; overflow: visible; }
-  .job::before {
-    content: ""; position: absolute; left: -28px; top: 30px; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--bg); border: 3px solid var(--accent);
-  }
-  .job .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-  .job .role { font-family: "Space Grotesk"; font-weight: 600; font-size: 1.15rem; }
-  .job .when { color: var(--muted); font-size: 0.88rem; }
-  .job .org { color: var(--accent); font-weight: 500; font-size: 0.95rem; margin-bottom: 12px; }
-  .job ul { list-style: none; color: var(--muted); font-size: 0.95rem; }
-  .job li { padding-left: 18px; position: relative; margin-bottom: 6px; }
-  .job li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
-  .subhead { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin: 8px 0 18px; text-transform: uppercase; letter-spacing: .1em; }
-  .timeline + .subhead { margin-top: 36px; }
-  .edu { margin-top: 12px; }
-  .edu .meta { display: flex; justify-content: space-between; gap: 8px; }
-  .edu .when { color: var(--muted); font-size: 0.88rem; }
-  .small { font-size: 0.88rem !important; color: var(--muted); }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .skills .tag { font-size: 0.82rem; padding: 5px 12px; }
-
-  /* coaching */
-  .feature { display: flex; flex-direction: column; min-height: 100%; }
-  .feature .bg-emoji { position: absolute; right: -14px; bottom: -28px; font-size: 9rem; opacity: 0.07; pointer-events: none; }
-  .feature ul { list-style: none; margin: 14px 0 22px; color: var(--muted); font-size: 0.95rem; }
-  .feature li { padding-left: 22px; position: relative; margin-bottom: 6px; }
-  .feature li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-3); font-weight: 700; }
-  .feature .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
-  .link-pill {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600;
-    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
-    transition: border-color .15s, background .15s;
-  }
-  .link-pill:hover { border-color: var(--accent); background: rgba(124,140,255,0.1); }
-
-  /* repos */
-  .repo { display: flex; flex-direction: column; }
-  .repo .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--muted); font-size: 0.85rem; }
-  .repo h3 { font-size: 1.08rem; word-break: break-word; }
-  .repo p { flex: 1; margin-bottom: 16px; }
-  .repo .foot { display: flex; align-items: center; gap: 16px; font-size: 0.84rem; color: var(--muted); }
-  .lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
-
-  /* contact */
-  .contact {
-    text-align: center; padding: 64px 28px; border-radius: 26px; border: 1px solid var(--border);
-    background: linear-gradient(135deg, rgba(124,140,255,0.14), rgba(255,138,92,0.08));
-  }
-  .contact h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 8px 0 12px; }
-  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
-  .contact .btns { justify-content: center; }
-  .copied { display: inline-block; margin-top: 14px; font-size: 0.85rem; color: var(--accent-3); min-height: 1.2em; }
-
-  footer { padding: 40px 0 50px; color: var(--muted); font-size: 0.85rem; text-align: center; }
-
-  /* reveal */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-
-  /* print = clean resume */
-  @media print {
-    :root { --text: #111; --muted: #444; --accent: #3846c9; --border: #ddd; --card: #fff; }
-    body { background: #fff; }
-    body::before, body::after, nav, .hero .btns, .no-print, footer, #how, #coaching, #projects, #contact { display: none !important; }
-    .hero { padding: 0 0 16px; }
-    .hero h1 { font-size: 2rem; margin: 0 0 6px; }
-    .grad { color: #111; background: none; }
-    .eyebrow, .tags { display: none; }
-    section { padding: 10px 0; }
-    .reveal { opacity: 1; transform: none; }
-    .print-contact { display: block !important; }
-  }
-  .print-contact { display: none; font-size: 0.9rem; margin-top: 6px; }
-
-  /* ---------- motion layer (Lenis + GSAP) ---------- */
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  .lenis.lenis-stopped { overflow: hidden; }
-  html.motion { scroll-behavior: auto; }
-  html.motion .reveal { opacity: 1; transform: none; transition: none; }
-
-  .progress {
-    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
-    background: linear-gradient(90deg, var(--accent), #b38cff, var(--accent-2));
-    transform-origin: 0 50%; transform: scaleX(0);
-  }
-  nav { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-  nav.hide { transform: translateY(-100%); }
-
-  .orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: -1; opacity: .55; }
-  .orb.o1 { width: 420px; height: 420px; top: 10vh; left: 55vw; background: rgba(124,140,255,.35); }
-  .orb.o2 { width: 360px; height: 360px; top: 60vh; left: -8vw; background: rgba(255,138,92,.22); }
-  .orb.o3 { width: 300px; height: 300px; top: 120vh; left: 70vw; background: rgba(79,209,197,.18); }
-
-  .hero { min-height: calc(100vh - 64px); display: flex; align-items: center; position: relative; }
-  .hero .wrap { width: 100%; }
-  .hero h1 .h1a { display: block; }
-  .hero h1 .grad { display: inline-block; padding-bottom: .08em; }
   .scroll-cue {
     position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center; gap: 10px;
-    font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted);
+    font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
   }
   .scroll-cue .line { width: 1px; height: 46px; background: linear-gradient(var(--muted), transparent); position: relative; overflow: hidden; }
-  .scroll-cue .line::after {
-    content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%;
-    background: var(--accent); animation: cue 1.8s ease-in-out infinite;
-  }
+  .scroll-cue .line::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--accent); animation: cue 1.8s ease-in-out infinite; }
   @keyframes cue { to { top: 110%; } }
 
-  .marquee { padding: 34px 0; overflow: hidden; border-block: 1px solid var(--border); background: rgba(255,255,255,.015); }
+  /* marquee */
+  .marquee { padding: 30px 0; overflow: hidden; border-block: 1px solid var(--line); }
   .marquee .row { display: flex; white-space: nowrap; }
-  .marquee .row + .row { margin-top: 14px; }
-  .marquee .track { display: flex; gap: 0; flex-shrink: 0; will-change: transform; }
-  .marquee .item {
-    font-family: "Space Grotesk"; font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 2.4rem);
-    padding: 0 28px; color: var(--text); display: inline-flex; align-items: center; gap: 28px;
-  }
+  .marquee .row + .row { margin-top: 12px; }
+  .marquee .track { display: flex; flex-shrink: 0; will-change: transform; }
+  .marquee .item { font-family: "Space Grotesk"; font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 2.4rem); padding: 0 28px; display: inline-flex; align-items: center; gap: 28px; }
   .marquee .item::after { content: "✦"; color: var(--accent); font-size: .6em; }
   .marquee .row.outline .item { color: transparent; -webkit-text-stroke: 1px rgba(232,234,242,.35); }
   .marquee .row.outline .item::after { color: var(--accent-2); -webkit-text-stroke: 0; }
 
-  .grid, .timeline { perspective: 1200px; }
-  .tl-fill {
-    position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
-    background: linear-gradient(var(--accent), #b38cff, var(--accent-2));
-    transform-origin: top; transform: scaleY(0); box-shadow: 0 0 12px rgba(124,140,255,.6);
-  }
-  .job::before { transition: background .4s, box-shadow .4s, transform .4s; }
-  .job.lit::before { background: var(--accent); box-shadow: 0 0 0 6px rgba(124,140,255,.18), 0 0 18px var(--accent); transform: scale(1.15); }
-  .section-head h2 .word, .contact h2 .word { will-change: transform; }
+  /* sections */
+  section { padding: 130px 0 40px; }
+  .sec-label { display: flex; align-items: center; gap: 16px; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 36px; }
+  .sec-label .n { font-family: "Space Grotesk"; color: var(--accent); letter-spacing: .05em; }
+  .sec-label .rule { flex: 1; height: 1px; background: var(--line); transform-origin: left; }
+  .big { font-size: clamp(2.6rem, 6.5vw, 5.2rem); margin-bottom: 18px; }
+  .sub { color: var(--muted); max-width: 560px; }
+  .sub a { color: var(--accent); font-weight: 600; }
 
+  /* how I work: manifesto */
+  .manifesto { font-family: "Space Grotesk"; font-weight: 500; font-size: clamp(1.7rem, 3.8vw, 3rem); line-height: 1.22; letter-spacing: -0.02em; max-width: 1000px; }
+  .manifesto em { font-style: normal; background: linear-gradient(100deg, var(--accent), #b38cff 50%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* résumé rows */
+  .group { margin-top: 70px; }
+  .group-title { font-family: "Space Grotesk"; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
+  .item-row { position: relative; display: grid; grid-template-columns: 210px 1fr; gap: 32px; padding: 34px 0; }
+  .item-row .rule { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); transform-origin: left; }
+  .item-row .rule::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--accent); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+  .item-row:hover .rule::after { width: 100%; }
+  .when { font-family: "Space Grotesk"; color: var(--muted); font-size: .95rem; padding-top: 6px; }
+  .item-row h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); transition: translate .4s cubic-bezier(.2,.7,.2,1); }
+  .item-row:hover h3 { translate: 10px 0; }
+  .org { color: var(--accent); font-weight: 500; margin: 6px 0 14px; }
+  .item-row ul { list-style: none; color: var(--muted); max-width: 720px; }
+  .item-row li { position: relative; padding-left: 22px; margin-bottom: 6px; }
+  .item-row li::before { content: "—"; position: absolute; left: 0; color: var(--dim); }
+  @media (max-width: 760px) { .item-row { grid-template-columns: 1fr; gap: 6px; } }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; margin-top: 90px; }
+  .facts h4 { font-family: "Space Grotesk"; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 18px; font-weight: 600; }
+  .edu + .edu { margin-top: 18px; }
+  .edu strong { font-family: "Space Grotesk"; font-size: 1.25rem; font-weight: 600; display: block; }
+  .edu p { color: var(--muted); }
+  .skillwords { font-family: "Space Grotesk"; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.6; }
+  .skillwords span { white-space: nowrap; }
+  .skillwords span:not(:last-child)::after { content: " / "; color: var(--dim); }
+  .small { font-size: .9rem; color: var(--muted); }
+  .earlier { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 900px; }
+  .earlier h4 { margin-bottom: 10px; }
+
+  /* coaching panels */
+  .panels { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; margin-top: 20px; }
+  @media (max-width: 860px) { .panels { grid-template-columns: 1fr; } }
+  .panel {
+    position: relative; overflow: hidden; padding: 44px 40px 40px; min-height: 520px;
+    display: flex; flex-direction: column; border-radius: 32px 32px 32px 6px; isolation: isolate;
+    transform-style: preserve-3d;
+  }
+  .panel.esports { border-radius: 32px 6px 32px 32px; margin-top: 70px; }
+  @media (max-width: 860px) { .panel.esports { margin-top: 0; } }
+  .panel.bball { background: radial-gradient(120% 90% at 100% 0%, #ff9a62 0%, #e2552c 35%, #5a1d10 75%, #24100c 100%); }
+  .panel.esports { background: radial-gradient(120% 90% at 0% 0%, #9aa6ff 0%, #6b5cff 35%, #2a1f78 72%, #110d2c 100%); }
+  .panel .giant { position: absolute; right: -40px; bottom: -70px; font-size: 17rem; line-height: 1; opacity: .22; z-index: -1; filter: saturate(.6); pointer-events: none; }
+  .panel.esports .giant { right: auto; left: auto; right: -30px; }
+  .panel .tagline { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+  .stat { font-family: "Space Grotesk"; font-weight: 700; font-size: clamp(4rem, 9vw, 7rem); line-height: .9; letter-spacing: -0.05em; margin: 22px 0 6px; }
+  .stat-label { font-weight: 600; opacity: .85; margin-bottom: 26px; }
+  .panel h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 10px; }
+  .panel p { opacity: .85; max-width: 440px; }
+  .panel ul { list-style: none; margin: 18px 0 26px; opacity: .9; }
+  .panel li { padding-left: 22px; position: relative; margin-bottom: 6px; }
+  .panel li::before { content: "→"; position: absolute; left: 0; }
+  .panel .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .9rem; padding: 10px 18px; border-radius: 999px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.25); transition: background .2s, transform .2s; }
+  .pill:hover { background: rgba(0,0,0,.5); transform: translateY(-2px); }
+
+  /* projects index */
+  .index { margin-top: 20px; border-bottom: 1px solid var(--line); }
+  .repo-row {
+    position: relative; display: grid; grid-template-columns: 60px minmax(180px, 1.1fr) 2fr 120px 40px; gap: 24px; align-items: center;
+    padding: 30px 12px; border-top: 1px solid var(--line); overflow: hidden; isolation: isolate;
+  }
+  .repo-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(124,140,255,.16), rgba(255,138,92,.08)); transform: scaleY(0); transform-origin: bottom; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .repo-row:hover::before { transform: scaleY(1); }
+  .rn { font-family: "Space Grotesk"; color: var(--dim); }
+  .rname { font-family: "Space Grotesk"; font-weight: 600; font-size: clamp(1.15rem, 2.2vw, 1.6rem); word-break: break-word; transition: translate .4s cubic-bezier(.2,.7,.2,1); }
+  .repo-row:hover .rname { translate: 8px 0; }
+  .rdesc { color: var(--muted); font-size: .95rem; }
+  .rlang { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .lang-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .rarrow { font-size: 1.4rem; transition: rotate .4s cubic-bezier(.2,.7,.2,1); justify-self: end; }
+  .repo-row:hover .rarrow { rotate: 45deg; color: var(--accent); }
+  @media (max-width: 760px) {
+    .repo-row { grid-template-columns: 34px 1fr 30px; gap: 6px 12px; }
+    .rdesc, .rlang { grid-column: 2 / 3; }
+    .rarrow { grid-row: 1; grid-column: 3; }
+  }
+
+  /* contact */
+  #contact { padding-bottom: 80px; }
+  .contact-big { font-size: clamp(3.4rem, 11vw, 9.5rem); line-height: .95; letter-spacing: -0.05em; margin-bottom: 28px; }
+  .contact-big .grad { padding-bottom: .1em; }
+  .email-link { font-family: "Space Grotesk"; font-weight: 500; font-size: clamp(1.3rem, 3.6vw, 2.6rem); display: inline-block; position: relative; letter-spacing: -0.02em; }
+  .email-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(.25); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .email-link:hover::after { transform: scaleX(1); }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; align-items: center; }
+  .copied { font-size: .85rem; color: var(--accent-3); min-height: 1.2em; }
+
+  footer { padding: 40px 0 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* orbs + progress */
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: linear-gradient(90deg, var(--accent), #b38cff, var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); }
+  .orb { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: -1; opacity: .5; }
+  .orb.o1 { width: 440px; height: 440px; top: 8vh; left: 55vw; background: rgba(124,140,255,.33); }
+  .orb.o2 { width: 360px; height: 360px; top: 60vh; left: -8vw; background: rgba(255,138,92,.2); }
+  .orb.o3 { width: 300px; height: 300px; top: 120vh; left: 70vw; background: rgba(79,209,197,.16); }
+
+  /* fallback reveal (no JS motion) */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  html.motion .reveal { opacity: 1; transform: none; transition: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  html.motion { scroll-behavior: auto; }
+
+  /* print = clean résumé */
+  .print-contact { display: none; font-size: .9rem; margin-top: 6px; }
   @media print {
-    .progress, .orb, .marquee, .scroll-cue { display: none !important; }
-    .card, .job, .section-head *, .hero * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-    .hero { min-height: 0; display: block; }
+    :root { --text: #111; --muted: #444; --accent: #3846c9; --accent-2: #9a3b16; --line: #ddd; }
+    body { background: #fff; }
+    body::after, .progress, .orb, .marquee, .scroll-cue, nav, .hero .btns, .no-print, footer, #how, #coaching, #projects, #contact, .tags { display: none !important; }
+    .hero { min-height: 0; display: block; padding: 0 0 10px; }
+    .hero h1 { font-size: 2rem; margin: 0 0 6px; }
+    .grad { color: #111; background: none; }
+    .eyebrow { display: none; }
+    section { padding: 10px 0; }
+    .big { font-size: 1.6rem; }
+    .item-row { padding: 12px 0; grid-template-columns: 150px 1fr; }
+    .item-row h3 { font-size: 1.1rem; }
+    .group { margin-top: 16px; }
+    .facts { margin-top: 20px; gap: 20px; }
+    .print-contact { display: block !important; }
+    .reveal, .item-row *, .hero *, .sec-label *, .facts * { opacity: 1 !important; transform: none !important; clip-path: none !important; visibility: visible !important; }
   }
 </style>
 </head>
@@ -273,11 +249,11 @@
   <div class="wrap">
     <a href="#top" class="logo">terry<span>.</span>quach</a>
     <ul>
-      <li><a href="#how">How I work</a></li>
-      <li><a href="#resume">Résumé</a></li>
-      <li><a href="#coaching">Coaching</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#how"><span>01</span>How I work</a></li>
+      <li><a href="#resume"><span>02</span>Résumé</a></li>
+      <li><a href="#coaching"><span>03</span>Coaching</a></li>
+      <li><a href="#projects"><span>04</span>Projects</a></li>
+      <li><a href="#contact"><span>05</span>Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -289,10 +265,10 @@
     <p class="lead">I'm a software developer with an interest in AI, building tools that people use every day. Off the keyboard, I coach youth basketball and coach and play League of Legends esports.</p>
     <p class="print-contact">Halifax, NS · hoangmquach@gmail.com · linkedin.com/in/tquach48 · github.com/tquach48 · terryquach.ca</p>
     <div class="tags">
-      <span class="tag">🤖 Interested in AI</span>
-      <span class="tag">⚙️ Full-stack & integrations</span>
-      <span class="tag">🏀 Basketball coach</span>
-      <span class="tag">🎮 LoL esports coach & player</span>
+      <span class="tag">Interested in AI</span>
+      <span class="tag">Full-stack &amp; integrations</span>
+      <span class="tag">Basketball coach</span>
+      <span class="tag">LoL esports coach &amp; player</span>
     </div>
     <div class="btns">
       <a class="btn primary" href="#contact">Get in touch</a>
@@ -315,207 +291,214 @@
   </div></div>
 </div>
 
-<!-- HOW I WORK -->
-<section id="how" style="padding:10px 0 30px">
+<!-- 01 HOW I WORK -->
+<section id="how">
   <div class="wrap">
-    <div class="card reveal" style="max-width:760px">
-      <div class="kicker">How I work</div>
-      <p style="margin-top:10px;color:var(--text);font-size:1.08rem">I like small, well-scoped pieces of work, shipping things that actually get used, and automating anything I do twice. I'm especially interested in AI and use it every day as part of how I build.</p>
-    </div>
+    <div class="sec-label reveal"><span class="n">01</span><span>How I work</span><span class="rule"></span></div>
+    <p class="manifesto reveal">I like <em>small, well-scoped</em> pieces of work, shipping things that <em>actually get used</em>, and automating anything I do twice. I'm especially interested in <em>AI</em> and use it every day as part of how I build.</p>
   </div>
 </section>
 
-<!-- RESUME -->
+<!-- 02 RESUME -->
 <section id="resume">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Résumé</div>
-      <h2>Experience</h2>
-      <p class="no-print">Want a copy? <a href="#" onclick="window.print();return false;" style="color:var(--accent);font-weight:600;">Print or save this résumé as a PDF →</a></p>
+    <div class="sec-label reveal"><span class="n">02</span><span>Résumé</span><span class="rule"></span></div>
+    <h2 class="big reveal">Experience</h2>
+    <p class="sub no-print reveal">Want a copy? <a href="#" onclick="window.print();return false;">Print or save as PDF →</a></p>
+
+    <div class="group">
+      <div class="group-title reveal">Software</div>
+      <article class="item-row reveal">
+        <span class="rule"></span>
+        <div class="when">Present</div>
+        <div>
+          <h3>Software Developer</h3>
+          <div class="org">Mike Murphy Law Group · Halifax, NS</div>
+          <ul>
+            <li>Build and maintain the firm's in-house legal case-management platform.</li>
+            <li>Replaced a Zapier workflow with a Google Cloud Run function that syncs new matters between the firm's case system and phone system.</li>
+            <li>Built internal tools for staff, including an email-format converter for records handling.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="item-row reveal">
+        <span class="rule"></span>
+        <div class="when">May – Aug 2024</div>
+        <div>
+          <h3>Research &amp; Development Intern</h3>
+          <div class="org">LARION JSC · Ho Chi Minh City, Vietnam</div>
+          <ul>
+            <li>Worked on a customer relationship management (CRM) system built on Vtiger.</li>
+            <li>Used SQL, PHP and Python to build AI-centred tools for data collection and analysis.</li>
+            <li>Presented the team's project to overseas clients.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="item-row reveal">
+        <span class="rule"></span>
+        <div class="when">Ongoing</div>
+        <div>
+          <h3>Developer, Commentator &amp; Caster</h3>
+          <div class="org">Atlantic Canada League · playacl.ca</div>
+          <ul>
+            <li>Built the league's website and a Discord bot that reacts live to database changes, with match reminders, live alerts and final scores.</li>
+            <li>Cast and commentate league matches.</li>
+          </ul>
+        </div>
+      </article>
     </div>
 
-    <h3 class="subhead reveal">Software</h3>
-    <div class="timeline">
-      <div class="job card reveal">
-        <div class="meta"><span class="role">Software Developer</span><span class="when">Present</span></div>
-        <div class="org">Mike Murphy Law Group · Halifax, NS</div>
-        <ul>
-          <li>Build and maintain the firm's in-house legal case-management platform.</li>
-          <li>Replaced a Zapier workflow with a Google Cloud Run function that syncs new matters between the firm's case system and phone system.</li>
-          <li>Built internal tools for staff, including an email-format converter for records handling.</li>
-                  </ul>
-      </div>
-
-      <div class="job card reveal">
-        <div class="meta"><span class="role">Research & Development Intern</span><span class="when">May 2024 – Aug 2024</span></div>
-        <div class="org">LARION JSC · Ho Chi Minh City, Vietnam</div>
-        <ul>
-          <li>Worked on a customer relationship management (CRM) system built on Vtiger.</li>
-          <li>Used SQL, PHP and Python to build AI-centred tools for data collection and analysis.</li>
-          <li>Presented the team's project to overseas clients.</li>
-        </ul>
-      </div>
-
-      <div class="job card reveal">
-        <div class="meta"><span class="role">Developer, Commentator & Caster</span><span class="when">Ongoing</span></div>
-        <div class="org">Atlantic Canada League · playacl.ca</div>
-        <ul>
-          <li>Built the league's website and a Discord bot that reacts live to database changes, with match reminders, live alerts and final scores.</li>
-          <li>Cast and commentate league matches.</li>
-        </ul>
-      </div>
+    <div class="group">
+      <div class="group-title reveal">Coaching &amp; leadership</div>
+      <article class="item-row reveal">
+        <span class="rule"></span>
+        <div class="when">Oct 2025 – Present</div>
+        <div>
+          <h3>Head Coach, League of Legends</h3>
+          <div class="org">Saint Mary's University Huskies Esports · Halifax, NS</div>
+          <ul>
+            <li>Brought in to turn around a struggling League of Legends team.</li>
+            <li>Prepare scouting reports on opponents and keep the team current on new tactics.</li>
+            <li>Run 1-on-1 sessions; practice plans raised players' individual rank by a full bracket.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="item-row reveal">
+        <span class="rule"></span>
+        <div class="when">May 2023 – Present</div>
+        <div>
+          <h3>VP, Chairman &amp; Head Game Admin</h3>
+          <div class="org">Dalhousie University Gaming &amp; Esports Society · Halifax, NS</div>
+          <ul>
+            <li>Led varsity and club teams to a <strong>Top 8 national finish</strong> at Canadian Esports Nationals.</li>
+            <li>Secured partnerships and funding with Dalhousie, local organizations and Esports Canada, making Dalhousie a member school.</li>
+            <li>Scaled events, <strong>doubling active participation year over year</strong>, and grew the executive team.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="item-row reveal">
+        <span class="rule"></span>
+        <div class="when">Sep 2021 – Present</div>
+        <div>
+          <h3>Head Coach</h3>
+          <div class="org">Halifax Hurricanes Youth Basketball Club · Halifax, NS</div>
+          <ul>
+            <li>Coach U14 and U16 teams in the Metro Basketball Association of Nova Scotia (MBANS).</li>
+            <li>Plan and run practices and drills; work closely with players, parents, coaches and league officials.</li>
+          </ul>
+        </div>
+      </article>
     </div>
 
-    <h3 class="subhead reveal">Coaching & leadership</h3>
-    <div class="timeline">
-      <div class="job card reveal">
-        <div class="meta"><span class="role">Head Coach, League of Legends</span><span class="when">Oct 2025 – Present</span></div>
-        <div class="org">Saint Mary's University Huskies Esports · Halifax, NS</div>
-        <ul>
-          <li>Brought in to turn around a struggling League of Legends team.</li>
-          <li>Prepare scouting reports on opponents and keep the team current on new tactics.</li>
-          <li>Run 1-on-1 sessions; practice plans raised players' individual rank by a full bracket.</li>
-        </ul>
-      </div>
-
-      <div class="job card reveal">
-        <div class="meta"><span class="role">Vice President, Chairman & Head Game Administrator</span><span class="when">May 2023 – Present</span></div>
-        <div class="org">Dalhousie University Gaming & Esports Society · Halifax, NS</div>
-        <ul>
-          <li>Led varsity and club teams to a <strong>Top 8 national finish</strong> at Canadian Esports Nationals.</li>
-          <li>Secured partnerships and funding with Dalhousie, local organizations and Esports Canada, making Dalhousie a member school.</li>
-          <li>Scaled events, <strong>doubling active participation year over year</strong>, and grew the executive team.</li>
-        </ul>
-      </div>
-
-      <div class="job card reveal">
-        <div class="meta"><span class="role">Head Coach</span><span class="when">Sep 2021 – Present</span></div>
-        <div class="org">Halifax Hurricanes Youth Basketball Club · Halifax, NS</div>
-        <ul>
-          <li>Coach U14 and U16 teams in the Metro Basketball Association of Nova Scotia (MBANS).</li>
-          <li>Plan and run practices and drills; work closely with players, parents, coaches and league officials.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="grid c2" style="margin-top:8px">
-      <div class="card reveal">
-        <h3>Education</h3>
+    <div class="facts">
+      <div class="reveal">
+        <h4>Education</h4>
         <div class="edu">
-          <div class="meta"><strong>Dalhousie University</strong><span class="when">2022 – 2026</span></div>
-          <p>B.Sc. Computer Science, Certificate in AI & Intelligent Systems</p>
+          <strong>Dalhousie University</strong>
+          <p>B.Sc. Computer Science, Certificate in AI &amp; Intelligent Systems · 2022 – 2026</p>
           <p class="small">Seymour Schulich Entrance Scholarship (1 of 15) · Frederick A. MacMillen Scholarship</p>
         </div>
         <div class="edu">
-          <div class="meta"><strong>Citadel High School</strong><span class="when">2019 – 2022</span></div>
-          <p>International Baccalaureate Diploma · Varsity soccer & football</p>
+          <strong>Citadel High School</strong>
+          <p>International Baccalaureate Diploma · 2019 – 2022</p>
         </div>
       </div>
-      <div class="card reveal">
-        <h3>Skills</h3>
-        <div class="skills">
-          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span>
-          <span class="tag">HTML/CSS</span><span class="tag">PHP</span><span class="tag">R</span><span class="tag">C</span>
-          <span class="tag">Node.js</span><span class="tag">Supabase</span><span class="tag">Google Cloud</span><span class="tag">Vercel</span>
-          <span class="tag">Git</span><span class="tag">AI tools</span><span class="tag">NLP</span>
-        </div>
-        <p class="small" style="margin-top:14px">English & Vietnamese · Learn to Train coaching certification · Coach.ca Safe Sport trained</p>
+      <div class="reveal">
+        <h4>Skills</h4>
+        <p class="skillwords"><span>Java</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>HTML/CSS</span><span>PHP</span><span>R</span><span>C</span><span>Node.js</span><span>Supabase</span><span>Google Cloud</span><span>Vercel</span><span>Git</span><span>AI tools</span><span>NLP</span></p>
+        <p class="small" style="margin-top:14px">English &amp; Vietnamese · Learn to Train coaching certification · Coach.ca Safe Sport trained</p>
       </div>
     </div>
 
-    <div class="card reveal" style="margin-top:20px">
-      <h3>Earlier experience</h3>
-      <p class="small">Bar Services Staff & Support Manager, AXE Management Group (2020–2024), managing teams of up to 40 · Expeditor, Lululemon (2023) · Warehouse Manager, Janice's Custom Tailoring (2020–2021), 5/5 average across 15,000 reviews · CISV Halifax Junior Board Secretary · Rotary Adventure in Citizenship Award (2020)</p>
+    <div class="earlier reveal">
+      <h4 class="group-title">Earlier experience</h4>
+      <p class="small">Bar Services Staff &amp; Support Manager, AXE Management Group (2020–2024), managing teams of up to 40 · Expeditor, Lululemon (2023) · Warehouse Manager, Janice's Custom Tailoring (2020–2021), 5/5 average across 15,000 reviews · CISV Halifax Junior Board Secretary · Rotary Adventure in Citizenship Award (2020)</p>
     </div>
   </div>
 </section>
 
-<!-- COACHING -->
+<!-- 03 COACHING -->
 <section id="coaching">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Off the keyboard</div>
-      <h2>Coaching & competing</h2>
-      <p>Coaching taught me most of what I know about teamwork: clear plans, honest feedback and showing up prepared.</p>
-    </div>
-    <div class="grid c2">
-      <div class="card feature reveal hover">
-        <span class="bg-emoji">🏀</span>
-        <div class="icon orange">🏀</div>
-        <h3>Basketball coach</h3>
-        <p>Head coach with the Halifax Hurricanes since 2021, coaching U14 and U16 in MBANS. I built our team site too.</p>
+    <div class="sec-label reveal"><span class="n">03</span><span>Off the keyboard</span><span class="rule"></span></div>
+    <h2 class="big reveal">Coaching &amp; competing</h2>
+    <p class="sub reveal">Coaching taught me most of what I know about teamwork: clear plans, honest feedback and showing up prepared.</p>
+
+    <div class="panels">
+      <div class="panel bball reveal">
+        <span class="giant" aria-hidden="true">🏀</span>
+        <span class="tagline">Basketball · Head coach</span>
+        <div class="stat">2021</div>
+        <div class="stat-label">Coaching the Halifax Hurricanes since</div>
+        <h3>Halifax Hurricanes</h3>
+        <p>U14 and U16 in the Metro Basketball Association of Nova Scotia. I built our team site too.</p>
         <ul>
           <li>Practice plans and a shared team calendar</li>
           <li>Automatic game alerts from the MBANS schedule</li>
           <li>Learn to Train certified, Safe Sport trained</li>
         </ul>
-        <div class="links">
-          <a class="link-pill" href="https://hurricanes.terryquach.ca" target="_blank" rel="noopener">Hurricanes team site ↗</a>
-        </div>
+        <div class="links"><a class="pill" href="https://hurricanes.terryquach.ca" target="_blank" rel="noopener">Hurricanes team site ↗</a></div>
       </div>
 
-      <div class="card feature reveal hover">
-        <span class="bg-emoji">🎮</span>
-        <div class="icon">🎮</div>
-        <h3>League of Legends esports</h3>
-        <p>Head coach of Saint Mary's Huskies Esports, longtime leader at Dalhousie esports, and a player, caster and developer for the Atlantic Canada League.</p>
+      <div class="panel esports reveal">
+        <span class="giant" aria-hidden="true">🎮</span>
+        <span class="tagline">League of Legends · Coach &amp; player</span>
+        <div class="stat">Top 8</div>
+        <div class="stat-label">Finish at Canadian Esports Nationals</div>
+        <h3>SMU Huskies &amp; Dal Esports</h3>
+        <p>Head coach at Saint Mary's, longtime leader at Dalhousie esports, and a player, caster and developer for the Atlantic Canada League.</p>
         <ul>
-          <li>Top 8 national finish at Canadian Esports Nationals</li>
           <li>Scouting reports, drafts and 1-on-1 coaching</li>
           <li>League site and match-day Discord bot</li>
         </ul>
         <div class="links">
-          <a class="link-pill" href="https://playacl.ca" target="_blank" rel="noopener">playacl.ca ↗</a>
-          <a class="link-pill" href="https://github.com/tquach48/acl-discord-bot" target="_blank" rel="noopener">Discord bot ↗</a>
+          <a class="pill" href="https://playacl.ca" target="_blank" rel="noopener">playacl.ca ↗</a>
+          <a class="pill" href="https://github.com/tquach48/acl-discord-bot" target="_blank" rel="noopener">Discord bot ↗</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- 04 PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Open source</div>
-      <h2>Public repositories</h2>
-      <p>Pulled live from <a href="https://github.com/tquach48" target="_blank" rel="noopener" style="color:var(--accent)">github.com/tquach48</a>.</p>
-    </div>
-    <div class="grid c3" id="repos"></div>
+    <div class="sec-label reveal"><span class="n">04</span><span>Open source</span><span class="rule"></span></div>
+    <h2 class="big reveal">Public repositories</h2>
+    <p class="sub reveal">Pulled live from <a href="https://github.com/tquach48" target="_blank" rel="noopener">github.com/tquach48</a>.</p>
+    <div class="index" id="repos"></div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- 05 CONTACT -->
 <section id="contact">
   <div class="wrap">
-    <div class="contact reveal">
-      <div class="kicker">Contact</div>
-      <h2>Let's talk.</h2>
-      <p>Whether it's a software project, AI, basketball or esports, my inbox is open.</p>
-      <div class="btns">
-        <a class="btn primary" href="mailto:hoangmquach@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          hoangmquach@gmail.com
-        </a>
-        <button class="btn" id="copy">Copy email</button>
-        <a class="btn" href="https://www.linkedin.com/in/tquach48" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
+    <div class="sec-label reveal"><span class="n">05</span><span>Contact</span><span class="rule"></span></div>
+    <h2 class="contact-big"><span class="h1a">Let's</span> <span class="grad">talk.</span></h2>
+    <p class="sub reveal" style="margin-bottom:26px">Software, AI, basketball or esports: my inbox is open.</p>
+    <a class="email-link reveal" href="mailto:hoangmquach@gmail.com">hoangmquach@gmail.com</a>
+    <div class="contact-actions reveal">
+      <button class="btn" id="copy">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/tquach48" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/tquach48" target="_blank" rel="noopener">GitHub ↗</a>
       <span class="copied" id="copied" aria-live="polite"></span>
     </div>
   </div>
 </section>
 
 <footer>
-  © <span id="year"></span> Terry Quach · Built with plain HTML & CSS
+  <div class="wrap">
+    <span>© <span id="year"></span> Terry Quach</span>
+    <span>Halifax, Nova Scotia</span>
+  </div>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Copy email
   document.getElementById('copy').addEventListener('click', async () => {
     const out = document.getElementById('copied');
-    try { await navigator.clipboard.writeText('hoangmquach@gmail.com'); out.textContent = 'Copied to clipboard ✓'; }
+    try { await navigator.clipboard.writeText('hoangmquach@gmail.com'); out.textContent = 'Copied ✓'; }
     catch { out.textContent = 'hoangmquach@gmail.com'; }
     setTimeout(() => out.textContent = '', 2500);
   });
@@ -523,38 +506,36 @@
   // Repos: live from GitHub, with a built-in fallback
   const LANG = { JavaScript:'#f1e05a', TypeScript:'#3178c6', Python:'#3572A5', Java:'#b07219', HTML:'#e34c26', CSS:'#563d7c' };
   const FALLBACK = [
-    { name:'acl-discord-bot', description:'The Atlantic Canada League Discord bot: match reminders, live alerts and final scores, driven by Supabase Realtime.', language:'JavaScript', html_url:'https://github.com/tquach48/acl-discord-bot', stargazers_count:0 },
-    { name:'EPL_AI_Summarizer', description:'Hybrid NLP pipeline that turns Premier League match reports into short, at-a-glance summaries.', language:'Python', html_url:'https://github.com/tquach48/EPL_AI_Summarizer', stargazers_count:0 },
-    { name:'LolRnPbot', description:'A League of Legends bot.', language:'Python', html_url:'https://github.com/tquach48/LolRnPbot', stargazers_count:0 },
-    { name:'NHL-Stats-Analyzer', description:'A Java tool to analyze stats for NHL teams and players.', language:'Java', html_url:'https://github.com/tquach48/NHL-Stats-Analyzer', stargazers_count:0 },
+    { name:'acl-discord-bot', description:'', language:'JavaScript', html_url:'https://github.com/tquach48/acl-discord-bot' },
+    { name:'EPL_AI_Summarizer', description:'', language:'Python', html_url:'https://github.com/tquach48/EPL_AI_Summarizer' },
+    { name:'LolRnPbot', description:'', language:'Python', html_url:'https://github.com/tquach48/LolRnPbot' },
+    { name:'NHL-Stats-Analyzer', description:'', language:'Java', html_url:'https://github.com/tquach48/NHL-Stats-Analyzer' },
   ];
-  const DESC = Object.fromEntries(FALLBACK.map(r => [r.name, r.description]));
+  const DESC = {
+    'acl-discord-bot': 'The Atlantic Canada League Discord bot: match reminders, live alerts and final scores, driven by Supabase Realtime.',
+    'EPL_AI_Summarizer': 'Hybrid NLP pipeline that turns Premier League match reports into short, at-a-glance summaries.',
+    'LolRnPbot': 'A League of Legends bot.',
+    'NHL-Stats-Analyzer': 'A Java tool to analyze stats for NHL teams and players.',
+    'terry-quach': 'This website.',
+  };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function render(repos) {
-    document.getElementById('repos').innerHTML = repos.map(r => `
-      <a class="card repo reveal in" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-        <div class="top">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.7.75.75 0 1 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
-          tquach48
-        </div>
-        <h3>${esc(r.name)}</h3>
-        <p>${esc(DESC[r.name] || r.description || 'No description yet.')}</p>
-        <div class="foot">
-          ${r.language ? `<span><span class="lang-dot" style="background:${LANG[r.language] || '#888'}"></span>${esc(r.language)}</span>` : ''}
-          <span>★ ${r.stargazers_count ?? 0}</span>
-          <span style="margin-left:auto;color:var(--accent)">View ↗</span>
-        </div>
+    document.getElementById('repos').innerHTML = repos.map((r, i) => `
+      <a class="repo-row" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+        <span class="rn">${String(i + 1).padStart(2, '0')}</span>
+        <span class="rname">${esc(r.name)}</span>
+        <span class="rdesc">${esc(DESC[r.name] || r.description || 'No description yet.')}</span>
+        <span class="rlang">${r.language ? `<span class="lang-dot" style="background:${LANG[r.language] || '#888'}"></span>${esc(r.language)}` : ''}</span>
+        <span class="rarrow" aria-hidden="true">↗</span>
       </a>`).join('');
     if (window.__onReposRendered) window.__onReposRendered();
   }
-
   render(FALLBACK);
   fetch('https://api.github.com/users/tquach48/repos?sort=updated&per_page=30')
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(list => { const pub = list.filter(r => !r.fork && !r.private); if (pub.length) render(pub); })
     .catch(() => {});
-
 </script>
 
 <!-- Open-source motion libraries: GSAP (ScrollTrigger, SplitText), Lenis, vanilla-tilt -->
@@ -568,17 +549,17 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Fallback: plain fade-in if motion libs are missing or reduced motion is on
   if (reduce || !window.gsap || !window.ScrollTrigger) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     return;
   }
 
   document.documentElement.classList.add('motion');
   gsap.registerPlugin(ScrollTrigger, ...(window.SplitText ? [SplitText] : []));
+  const split = (el, type) => window.SplitText ? SplitText.create(el, { type, mask: type.includes('chars') ? 'chars' : 'words' }) : null;
 
-  // ---- Lenis smooth scroll, driven by GSAP's ticker
+  // Lenis smooth scroll on GSAP's ticker
   let lenis = null;
   if (window.Lenis) {
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
@@ -593,109 +574,104 @@
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      lenis ? lenis.scrollTo(target, { offset: id === '#top' ? 0 : -40, duration: 1.4 }) : target.scrollIntoView();
+      lenis ? lenis.scrollTo(target, { offset: id === '#top' ? 0 : -20, duration: 1.4 }) : target.scrollIntoView();
     });
   });
 
-  // ---- Progress bar + hide-on-scroll nav
+  // Progress bar, hide-on-scroll nav, drifting orbs
   gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
   const nav = document.querySelector('nav');
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => nav.classList.toggle('hide', s.direction === 1 && s.scroll() > 400) });
-
-  // ---- Background orbs drift with the page
   gsap.to('.o1', { y: -260, x: -120, scale: 1.3, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1.5 } });
   gsap.to('.o2', { y: -420, x: 160, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 2 } });
   gsap.to('.o3', { y: -700, x: -200, scale: 1.5, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 2.5 } });
 
-  // ---- Hero intro
-  const split = (el, type) => window.SplitText ? SplitText.create(el, { type, mask: type.includes('chars') ? 'chars' : 'words' }) : null;
+  // Hero intro + recede
   const hero = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1 } });
   const h1 = split('.hero h1 .h1a', 'chars');
   hero.from('.eyebrow', { y: 20, autoAlpha: 0, duration: .8 });
-  if (h1) hero.from(h1.chars, { yPercent: 115, rotate: 10, stagger: 0.03, duration: 1 }, '-=0.5');
+  if (h1) hero.from(h1.chars, { yPercent: 115, rotate: 10, stagger: 0.03 }, '-=0.5');
   hero.from('.hero .grad', { clipPath: 'inset(0 100% 0 0)', duration: 1.3, ease: 'power3.inOut' }, '-=0.6')
       .from('.hero .lead', { y: 24, autoAlpha: 0 }, '-=0.7')
-      .from('.hero .tag', { y: 20, autoAlpha: 0, stagger: 0.07 }, '-=0.8')
+      .from('.hero .tag', { y: 16, autoAlpha: 0, stagger: 0.07 }, '-=0.8')
       .from('.hero .btn', { y: 20, autoAlpha: 0, stagger: 0.08 }, '-=0.8')
       .from('.scroll-cue', { autoAlpha: 0, y: -10 }, '-=0.6');
-
-  // Hero recedes as you scroll away
-  gsap.to('.hero-inner', { yPercent: -18, scale: .94, autoAlpha: 0, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-inner', { yPercent: -18, scale: .94, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.scroll-cue', { autoAlpha: 0, scrollTrigger: { trigger: '.hero', start: 'top top', end: '15% top', scrub: true } });
 
-  // ---- Marquee rows: loop forever, speed up and reverse with scroll velocity
-  const tracks = gsap.utils.toArray('.marquee .track');
-  tracks.forEach(t => { t.parentNode.appendChild(t.cloneNode(true)); t.parentNode.appendChild(t.cloneNode(true)); });
+  // Marquee: loops, speeds up and reverses with scroll velocity
+  gsap.utils.toArray('.marquee .track').forEach(t => { t.parentNode.appendChild(t.cloneNode(true)); t.parentNode.appendChild(t.cloneNode(true)); });
   const loops = gsap.utils.toArray('.marquee .row').map((row, i) => {
     const kids = row.querySelectorAll('.track');
-    return i % 2 === 0
-      ? gsap.to(kids, { xPercent: -100, repeat: -1, duration: 28, ease: 'none' })
-      : gsap.fromTo(kids, { xPercent: -100 }, { xPercent: 0, repeat: -1, duration: 34, ease: 'none' });
+    return i % 2 === 0 ? gsap.to(kids, { xPercent: -100, repeat: -1, duration: 28, ease: 'none' })
+                       : gsap.fromTo(kids, { xPercent: -100 }, { xPercent: 0, repeat: -1, duration: 34, ease: 'none' });
   });
   const skew = gsap.quickTo('.marquee .row', 'skewX', { duration: .4, ease: 'power3' });
-  ScrollTrigger.create({
-    trigger: '.marquee', start: 'top bottom', end: 'bottom top',
-    onUpdate: s => {
-      const v = s.getVelocity();
-      const boost = 1 + Math.min(Math.abs(v) / 250, 8);
-      loops.forEach(l => {
-        gsap.killTweensOf(l, 'timeScale');
-        gsap.timeline().to(l, { timeScale: s.direction * boost, duration: .15 })
-                       .to(l, { timeScale: s.direction, duration: 1.2, ease: 'power2.out' });
-      });
-      skew(gsap.utils.clamp(-8, 8, v / -200));
-      gsap.delayedCall(.15, () => skew(0));
+  ScrollTrigger.create({ trigger: '.marquee', start: 'top bottom', end: 'bottom top', onUpdate: s => {
+    const v = s.getVelocity(), boost = 1 + Math.min(Math.abs(v) / 250, 8);
+    loops.forEach(l => { gsap.killTweensOf(l, 'timeScale'); gsap.timeline().to(l, { timeScale: s.direction * boost, duration: .15 }).to(l, { timeScale: s.direction, duration: 1.2, ease: 'power2.out' }); });
+    skew(gsap.utils.clamp(-8, 8, v / -200)); gsap.delayedCall(.15, () => skew(0));
+  }});
+
+  // Section labels: rule draws across
+  gsap.utils.toArray('.sec-label').forEach(l => {
+    gsap.timeline({ scrollTrigger: { trigger: l, start: 'top 88%' } })
+      .from(l.querySelectorAll('span:not(.rule)'), { y: 14, autoAlpha: 0, stagger: .08, duration: .6, ease: 'power3.out' })
+      .from(l.querySelector('.rule'), { scaleX: 0, duration: 1.4, ease: 'expo.inOut' }, '<');
+  });
+
+  // Big headings: words rise from a mask
+  gsap.utils.toArray('.big').forEach(h => {
+    const s = split(h, 'words');
+    if (s) gsap.from(s.words, { yPercent: 110, stagger: .07, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
+  });
+  gsap.utils.toArray('.sub').forEach(p => gsap.from(p, { y: 16, autoAlpha: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 90%' } }));
+
+  // Manifesto: words light up as you read down the page
+  const man = document.querySelector('.manifesto');
+  const ms = window.SplitText ? SplitText.create(man, { type: 'words' }) : null;
+  if (ms) gsap.fromTo(ms.words, { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: man, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+
+  // Résumé rows: rule draws, then content slides up
+  gsap.utils.toArray('.group-title').forEach(t => gsap.from(t, { x: -24, autoAlpha: 0, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: t, start: 'top 90%' } }));
+  gsap.utils.toArray('.item-row').forEach(row => {
+    gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%' } })
+      .from(row.querySelector('.rule'), { scaleX: 0, duration: 1.2, ease: 'expo.inOut' })
+      .from(row.querySelector('.when'), { y: 20, autoAlpha: 0, duration: .7, ease: 'power3.out' }, '-=0.8')
+      .from(row.querySelectorAll('h3, .org, li'), { y: 26, autoAlpha: 0, stagger: .06, duration: .8, ease: 'expo.out' }, '<0.05');
+  });
+  gsap.utils.toArray('.facts > div, .earlier').forEach(el => gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+
+  // Coaching panels: rise and straighten, stat counts, emoji drifts
+  gsap.utils.toArray('.panel').forEach((p, i) => {
+    gsap.fromTo(p, { y: 140, rotate: i ? 4 : -4, scale: .92 }, { y: 0, rotate: 0, scale: 1, ease: 'none',
+      scrollTrigger: { trigger: p, start: 'top bottom', end: 'top 45%', scrub: 1 } });
+    gsap.fromTo(p.querySelector('.giant'), { yPercent: 30, rotate: -25 }, { yPercent: -35, rotate: 20, ease: 'none',
+      scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const stat = p.querySelector('.stat');
+    const num = parseInt(stat.textContent.replace(/\D/g, ''), 10);
+    if (num) {
+      const prefix = stat.textContent.replace(/[\d]/g, '');
+      const from = num > 1000 ? num - 25 : 1, o = { v: from };
+      gsap.to(o, { v: num, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: stat, start: 'top 85%' },
+        onUpdate: () => stat.textContent = (num > 1000 ? '' : prefix) + Math.round(o.v) });
     }
   });
+  if (canHover && window.VanillaTilt) VanillaTilt.init(document.querySelectorAll('.panel'), { max: 5, speed: 900, glare: true, 'max-glare': .18, scale: 1.01 });
 
-  // ---- Section headings: words rise out of a mask
-  gsap.utils.toArray('.section-head, .contact').forEach(head => {
-    const h2 = head.querySelector('h2');
-    const s = h2 && split(h2, 'words');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 85%' } });
-    const kicker = head.querySelector('.kicker');
-    if (kicker) tl.from(kicker, { x: -30, autoAlpha: 0, duration: .6, ease: 'power3.out' });
-    if (s) tl.from(s.words, { yPercent: 110, stagger: .06, duration: .9, ease: 'expo.out' }, '-=0.3');
-    const p = head.querySelector(':scope > p');
-    if (p) tl.from(p, { y: 16, autoAlpha: 0, duration: .7, ease: 'power3.out' }, '-=0.6');
-  });
+  // Contact: giant words rise, email underline sweeps
+  const cb = document.querySelector('.contact-big');
+  gsap.from(cb.children, { yPercent: 60, autoAlpha: 0, rotate: 4, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: cb, start: 'top 85%' } });
+  gsap.from('.email-link, .contact-actions', { y: 30, autoAlpha: 0, stagger: .1, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.email-link', start: 'top 92%' } });
 
-  // ---- Cards: flip up in staggered batches
-  const tilt = els => { if (canHover && window.VanillaTilt) VanillaTilt.init(els, { max: 7, speed: 700, glare: true, 'max-glare': .12, scale: 1.015 }); };
-  window.__animateCards = (selector) => {
-    const cards = gsap.utils.toArray(selector).filter(c => !c.dataset.anim);
-    cards.forEach(c => c.dataset.anim = '1');
-    gsap.set(cards, { y: 70, rotateX: -14, autoAlpha: 0, transformOrigin: '50% 100%' });
-    ScrollTrigger.batch(cards, {
-      start: 'top 90%', once: true,
-      onEnter: batch => gsap.to(batch, { y: 0, rotateX: 0, autoAlpha: 1, stagger: .12, duration: 1, ease: 'expo.out',
-        clearProps: 'transform', onComplete() { tilt(this.targets().filter(el => el.matches('.feature, .repo, #how .card'))); } })
-    });
+  // Repo index rows (re-run when GitHub data arrives)
+  window.__onReposRendered = () => {
+    const rows = gsap.utils.toArray('#repos .repo-row');
+    gsap.set(rows, { autoAlpha: 0, y: 30 });
+    ScrollTrigger.batch(rows, { start: 'top 92%', once: true,
+      onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, stagger: .09, duration: .9, ease: 'expo.out' }) });
+    ScrollTrigger.refresh();
   };
-  window.__animateCards('#how .card, .grid > .card, #resume > .wrap > .card');
-
-  // ---- Résumé timeline: line draws as you scroll, dots light up, jobs slide in
-  gsap.utils.toArray('.timeline').forEach(tl => {
-    const fill = document.createElement('div'); fill.className = 'tl-fill'; tl.prepend(fill);
-    gsap.to(fill, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 60%', scrub: .5 } });
-    tl.querySelectorAll('.job').forEach(job => {
-      gsap.from(job, { x: 80, autoAlpha: 0, rotateY: -10, duration: 1, ease: 'expo.out', clearProps: 'transform',
-        scrollTrigger: { trigger: job, start: 'top 85%' } });
-      ScrollTrigger.create({ trigger: job, start: 'top 62%', onToggle: s => job.classList.toggle('lit', s.isActive || s.progress === 1), end: 'max' });
-    });
-  });
-
-  // ---- Coaching: big background emoji drift and spin
-  gsap.utils.toArray('.bg-emoji').forEach(e => gsap.fromTo(e, { yPercent: 40, rotate: -20 }, { yPercent: -50, rotate: 25, ease: 'none',
-    scrollTrigger: { trigger: e.closest('.card'), start: 'top bottom', end: 'bottom top', scrub: true } }));
-
-  // ---- Contact panel zooms open
-  gsap.from('.contact', { scale: .82, borderRadius: 80, autoAlpha: .3, ease: 'none',
-    scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'center 60%', scrub: true } });
-
-  // Repos arrive later from the GitHub API
-  window.__onReposRendered = () => { window.__animateCards('#repos .repo'); ScrollTrigger.refresh(); };
   window.__onReposRendered();
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
