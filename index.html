@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terry Quach — Software Developer</title>
+<meta name="description" content="Terry Quach — software developer interested in AI, basketball coach, and League of Legends esports coach and player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d14;
+    --bg-2: #11141e;
+    --card: rgba(255,255,255,0.035);
+    --card-hover: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.08);
+    --text: #e8eaf2;
+    --muted: #9aa0b4;
+    --accent: #7c8cff;
+    --accent-2: #ff8a5c;
+    --accent-3: #4fd1c5;
+    --radius: 18px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* soft background glow */
+  body::before {
+    content: ""; position: fixed; inset: -20vh -20vw auto auto; width: 70vw; height: 70vw;
+    background: radial-gradient(closest-side, rgba(124,140,255,0.16), transparent 70%);
+    pointer-events: none; z-index: -1;
+  }
+  body::after {
+    content: ""; position: fixed; left: -25vw; bottom: -30vh; width: 70vw; height: 70vw;
+    background: radial-gradient(closest-side, rgba(255,138,92,0.10), transparent 70%);
+    pointer-events: none; z-index: -1;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.02em; line-height: 1.15; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(11,13,20,0.7); border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 1.1rem; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.92rem; color: var(--muted); }
+  nav ul a:hover { color: var(--text); }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* hero */
+  .hero { padding: 110px 0 90px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 999px; background: var(--card);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-3); box-shadow: 0 0 12px var(--accent-3); }
+  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); margin: 22px 0 18px; }
+  .grad {
+    background: linear-gradient(100deg, var(--accent) 0%, #b38cff 45%, var(--accent-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 620px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 36px; }
+  .tag {
+    font-size: 0.85rem; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card);
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem;
+    padding: 12px 22px; border-radius: 12px; transition: transform .15s, background .15s, border-color .15s;
+    border: 1px solid var(--border); cursor: pointer; font-family: inherit; color: var(--text); background: var(--card);
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--card-hover); }
+  .btn.primary { background: linear-gradient(100deg, var(--accent), #9b7cff); border-color: transparent; color: #fff; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* sections */
+  section { padding: 80px 0; }
+  .section-head { margin-bottom: 40px; }
+  .kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin-top: 8px; }
+  .section-head p { color: var(--muted); max-width: 620px; margin-top: 10px; }
+
+  .grid { display: grid; gap: 20px; }
+  .grid.c2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid.c3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; transition: transform .2s, background .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  a.card:hover, .card.hover:hover { transform: translateY(-4px); background: var(--card-hover); border-color: rgba(124,140,255,0.35); }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.96rem; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    margin-bottom: 18px; font-size: 1.35rem;
+    background: rgba(124,140,255,0.12); border: 1px solid rgba(124,140,255,0.25);
+  }
+  .icon.orange { background: rgba(255,138,92,0.12); border-color: rgba(255,138,92,0.3); }
+  .icon.teal { background: rgba(79,209,197,0.12); border-color: rgba(79,209,197,0.3); }
+
+  /* how I work */
+  .principles .card .num { font-family: "Space Grotesk"; color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+
+  /* resume timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), transparent); }
+  .job { position: relative; margin-bottom: 26px; overflow: visible; }
+  .job::before {
+    content: ""; position: absolute; left: -28px; top: 30px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--accent);
+  }
+  .job .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .job .role { font-family: "Space Grotesk"; font-weight: 600; font-size: 1.15rem; }
+  .job .when { color: var(--muted); font-size: 0.88rem; }
+  .job .org { color: var(--accent); font-weight: 500; font-size: 0.95rem; margin-bottom: 12px; }
+  .job ul { list-style: none; color: var(--muted); font-size: 0.95rem; }
+  .job li { padding-left: 18px; position: relative; margin-bottom: 6px; }
+  .job li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+  .subhead { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin: 8px 0 18px; text-transform: uppercase; letter-spacing: .1em; }
+  .timeline + .subhead { margin-top: 36px; }
+  .edu { margin-top: 12px; }
+  .edu .meta { display: flex; justify-content: space-between; gap: 8px; }
+  .edu .when { color: var(--muted); font-size: 0.88rem; }
+  .small { font-size: 0.88rem !important; color: var(--muted); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .skills .tag { font-size: 0.82rem; padding: 5px 12px; }
+
+  /* coaching */
+  .feature { display: flex; flex-direction: column; min-height: 100%; }
+  .feature .bg-emoji { position: absolute; right: -14px; bottom: -28px; font-size: 9rem; opacity: 0.07; pointer-events: none; }
+  .feature ul { list-style: none; margin: 14px 0 22px; color: var(--muted); font-size: 0.95rem; }
+  .feature li { padding-left: 22px; position: relative; margin-bottom: 6px; }
+  .feature li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-3); font-weight: 700; }
+  .feature .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .link-pill {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600;
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+    transition: border-color .15s, background .15s;
+  }
+  .link-pill:hover { border-color: var(--accent); background: rgba(124,140,255,0.1); }
+
+  /* repos */
+  .repo { display: flex; flex-direction: column; }
+  .repo .top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--muted); font-size: 0.85rem; }
+  .repo h3 { font-size: 1.08rem; word-break: break-word; }
+  .repo p { flex: 1; margin-bottom: 16px; }
+  .repo .foot { display: flex; align-items: center; gap: 16px; font-size: 0.84rem; color: var(--muted); }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+
+  /* contact */
+  .contact {
+    text-align: center; padding: 64px 28px; border-radius: 26px; border: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(124,140,255,0.14), rgba(255,138,92,0.08));
+  }
+  .contact h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 8px 0 12px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+  .contact .btns { justify-content: center; }
+  .copied { display: inline-block; margin-top: 14px; font-size: 0.85rem; color: var(--accent-3); min-height: 1.2em; }
+
+  footer { padding: 40px 0 50px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* print = clean resume */
+  @media print {
+    :root { --text: #111; --muted: #444; --accent: #3846c9; --border: #ddd; --card: #fff; }
+    body { background: #fff; }
+    body::before, body::after, nav, .hero .btns, .no-print, footer, #how, #coaching, #projects, #contact { display: none !important; }
+    .hero { padding: 0 0 16px; }
+    .hero h1 { font-size: 2rem; margin: 0 0 6px; }
+    .grad { color: #111; background: none; }
+    .eyebrow, .tags { display: none; }
+    section { padding: 10px 0; }
+    .reveal { opacity: 1; transform: none; }
+    .print-contact { display: block !important; }
+  }
+  .print-contact { display: none; font-size: 0.9rem; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">terry<span>.</span>quach</a>
+    <ul>
+      <li><a href="#how">How I work</a></li>
+      <li><a href="#resume">Résumé</a></li>
+      <li><a href="#coaching">Coaching</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Software developer · Halifax, NS</span>
+    <h1>Hi, I'm Terry.<br><span class="grad">I build software, and I coach.</span></h1>
+    <p class="lead">I'm a software developer who works closely with AI, building tools that people use every day. Off the keyboard, I coach youth basketball and coach and play League of Legends esports.</p>
+    <p class="print-contact">Halifax, NS · hoangmquach@gmail.com · linkedin.com/in/tquach48 · github.com/tquach48 · terryquach.ca</p>
+    <div class="tags">
+      <span class="tag">🤖 AI-assisted engineering</span>
+      <span class="tag">⚙️ Full-stack & integrations</span>
+      <span class="tag">🏀 Basketball coach</span>
+      <span class="tag">🎮 LoL esports coach & player</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="#resume">View résumé</a>
+      <a class="btn" href="https://github.com/tquach48" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HOW I WORK -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">How I work</div>
+      <h2>I treat AI as a teammate, not a shortcut.</h2>
+      <p>I care about shipping things that work, then keeping them easy to change. AI helps with both, but only with a clear process around it.</p>
+    </div>
+    <div class="grid c2 principles">
+      <div class="card reveal hover">
+        <span class="num">01</span>
+        <h3>Small, scoped pieces of work</h3>
+        <p>Every task gets a clear goal, a narrow scope and a definition of done. That's true whether I'm writing the code or briefing an AI agent to.</p>
+      </div>
+      <div class="card reveal hover">
+        <span class="num">02</span>
+        <h3>AI agents, run with discipline</h3>
+        <p>I run several AI coding sessions in parallel and coordinate them like a team. Each works in its own branch, merges land together, and nothing goes in without review and tests.</p>
+      </div>
+      <div class="card reveal hover">
+        <span class="num">03</span>
+        <h3>Nothing left hanging</h3>
+        <p>I hold myself to closing every pull request within three business days: merged, closed or handed off. Stale work is a hidden cost.</p>
+      </div>
+      <div class="card reveal hover">
+        <span class="num">04</span>
+        <h3>Automate the boring parts</h3>
+        <p>Morning status reports, PR age checks, integration syncs. If I do something twice, I write a script so I don't do it a third time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Résumé</div>
+      <h2>Experience</h2>
+      <p class="no-print">Want a copy? <a href="#" onclick="window.print();return false;" style="color:var(--accent);font-weight:600;">Print or save this résumé as a PDF →</a></p>
+    </div>
+
+    <h3 class="subhead reveal">Software</h3>
+    <div class="timeline">
+      <div class="job card reveal">
+        <div class="meta"><span class="role">Software Developer</span><span class="when">Present</span></div>
+        <div class="org">Mike Murphy Law Group · Halifax, NS</div>
+        <ul>
+          <li>Build and maintain the firm's in-house legal case-management platform.</li>
+          <li>Replaced a Zapier workflow with a Google Cloud Run function that syncs new matters between the firm's case system and phone system.</li>
+          <li>Built internal tools for staff, including an email-format converter for records handling.</li>
+          <li>Run an AI-assisted engineering workflow: parallel coding agents, coordinated merges, automated daily status and PR checks.</li>
+        </ul>
+      </div>
+
+      <div class="job card reveal">
+        <div class="meta"><span class="role">Research & Development Intern</span><span class="when">May 2024 – Aug 2024</span></div>
+        <div class="org">LARION JSC · Ho Chi Minh City, Vietnam</div>
+        <ul>
+          <li>Worked on a customer relationship management (CRM) system built on Vtiger.</li>
+          <li>Used SQL, PHP and Python to build AI-centred tools for data collection and analysis.</li>
+          <li>Presented the team's project to overseas clients.</li>
+        </ul>
+      </div>
+
+      <div class="job card reveal">
+        <div class="meta"><span class="role">Developer, Commentator & Caster</span><span class="when">Ongoing</span></div>
+        <div class="org">Atlantic Canada League · playacl.ca</div>
+        <ul>
+          <li>Built the league's website and a Discord bot that reacts live to database changes, with match reminders, live alerts and final scores.</li>
+          <li>Cast and commentate league matches.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead reveal">Coaching & leadership</h3>
+    <div class="timeline">
+      <div class="job card reveal">
+        <div class="meta"><span class="role">Head Coach, League of Legends</span><span class="when">Oct 2025 – Present</span></div>
+        <div class="org">Saint Mary's University Huskies Esports · Halifax, NS</div>
+        <ul>
+          <li>Brought in to turn around a struggling League of Legends team.</li>
+          <li>Prepare scouting reports on opponents and keep the team current on new tactics.</li>
+          <li>Run 1-on-1 sessions; practice plans raised players' individual rank by a full bracket.</li>
+        </ul>
+      </div>
+
+      <div class="job card reveal">
+        <div class="meta"><span class="role">Vice President, Chairman & Head Game Administrator</span><span class="when">May 2023 – Present</span></div>
+        <div class="org">Dalhousie University Gaming & Esports Society · Halifax, NS</div>
+        <ul>
+          <li>Led varsity and club teams to a <strong>Top 8 national finish</strong> at Canadian Esports Nationals.</li>
+          <li>Secured partnerships and funding with Dalhousie, local organizations and Esports Canada, making Dalhousie a member school.</li>
+          <li>Scaled events, <strong>doubling active participation year over year</strong>, and grew the executive team.</li>
+        </ul>
+      </div>
+
+      <div class="job card reveal">
+        <div class="meta"><span class="role">Head Coach</span><span class="when">Sep 2021 – Present</span></div>
+        <div class="org">Halifax Hurricanes Youth Basketball Club · Halifax, NS</div>
+        <ul>
+          <li>Coach U14 and U16 teams in the Metro Basketball Association of Nova Scotia (MBANS).</li>
+          <li>Plan and run practices and drills; work closely with players, parents, coaches and league officials.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid c2" style="margin-top:8px">
+      <div class="card reveal">
+        <h3>Education</h3>
+        <div class="edu">
+          <div class="meta"><strong>Dalhousie University</strong><span class="when">2022 – 2026</span></div>
+          <p>B.Sc. Computer Science, Certificate in AI & Intelligent Systems</p>
+          <p class="small">Seymour Schulich Entrance Scholarship (1 of 15) · Frederick A. MacMillen Scholarship</p>
+        </div>
+        <div class="edu">
+          <div class="meta"><strong>Citadel High School</strong><span class="when">2019 – 2022</span></div>
+          <p>International Baccalaureate Diploma · Varsity soccer & football</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Skills</h3>
+        <div class="skills">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span>
+          <span class="tag">HTML/CSS</span><span class="tag">PHP</span><span class="tag">R</span><span class="tag">C</span>
+          <span class="tag">Node.js</span><span class="tag">Supabase</span><span class="tag">Google Cloud</span><span class="tag">Vercel</span>
+          <span class="tag">Git</span><span class="tag">Claude Code & AI agents</span><span class="tag">NLP</span>
+        </div>
+        <p class="small" style="margin-top:14px">English & Vietnamese · Learn to Train coaching certification · Coach.ca Safe Sport trained</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:20px">
+      <h3>Earlier experience</h3>
+      <p class="small">Bar Services Staff & Support Manager, AXE Management Group (2020–2024), managing teams of up to 40 · Expeditor, Lululemon (2023) · Warehouse Manager, Janice's Custom Tailoring (2020–2021), 5/5 average across 15,000 reviews · CISV Halifax Junior Board Secretary · Rotary Adventure in Citizenship Award (2020)</p>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING -->
+<section id="coaching">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Off the keyboard</div>
+      <h2>Coaching & competing</h2>
+      <p>Coaching taught me most of what I know about teamwork: clear plans, honest feedback and showing up prepared.</p>
+    </div>
+    <div class="grid c2">
+      <div class="card feature reveal hover">
+        <span class="bg-emoji">🏀</span>
+        <div class="icon orange">🏀</div>
+        <h3>Basketball coach</h3>
+        <p>Head coach with the Halifax Hurricanes since 2021, coaching U14 and U16 in MBANS. I built our team site too.</p>
+        <ul>
+          <li>Practice plans and a shared team calendar</li>
+          <li>Automatic game alerts from the MBANS schedule</li>
+          <li>Learn to Train certified, Safe Sport trained</li>
+        </ul>
+        <div class="links">
+          <a class="link-pill" href="https://hurricanes.terryquach.ca" target="_blank" rel="noopener">Hurricanes team site ↗</a>
+        </div>
+      </div>
+
+      <div class="card feature reveal hover">
+        <span class="bg-emoji">🎮</span>
+        <div class="icon">🎮</div>
+        <h3>League of Legends esports</h3>
+        <p>Head coach of Saint Mary's Huskies Esports, longtime leader at Dalhousie esports, and a player, caster and developer for the Atlantic Canada League.</p>
+        <ul>
+          <li>Top 8 national finish at Canadian Esports Nationals</li>
+          <li>Scouting reports, drafts and 1-on-1 coaching</li>
+          <li>League site and match-day Discord bot</li>
+        </ul>
+        <div class="links">
+          <a class="link-pill" href="https://playacl.ca" target="_blank" rel="noopener">playacl.ca ↗</a>
+          <a class="link-pill" href="https://github.com/tquach48/acl-discord-bot" target="_blank" rel="noopener">Discord bot ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Open source</div>
+      <h2>Public repositories</h2>
+      <p>Pulled live from <a href="https://github.com/tquach48" target="_blank" rel="noopener" style="color:var(--accent)">github.com/tquach48</a>.</p>
+    </div>
+    <div class="grid c3" id="repos"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="kicker">Contact</div>
+      <h2>Let's talk.</h2>
+      <p>Whether it's a software project, AI, basketball or esports, my inbox is open.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:hoangmquach@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          hoangmquach@gmail.com
+        </a>
+        <button class="btn" id="copy">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/tquach48" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Terry Quach · Built with plain HTML & CSS
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Copy email
+  document.getElementById('copy').addEventListener('click', async () => {
+    const out = document.getElementById('copied');
+    try { await navigator.clipboard.writeText('hoangmquach@gmail.com'); out.textContent = 'Copied to clipboard ✓'; }
+    catch { out.textContent = 'hoangmquach@gmail.com'; }
+    setTimeout(() => out.textContent = '', 2500);
+  });
+
+  // Repos: live from GitHub, with a built-in fallback
+  const LANG = { JavaScript:'#f1e05a', TypeScript:'#3178c6', Python:'#3572A5', Java:'#b07219', HTML:'#e34c26', CSS:'#563d7c' };
+  const FALLBACK = [
+    { name:'acl-discord-bot', description:'The Atlantic Canada League Discord bot: match reminders, live alerts and final scores, driven by Supabase Realtime.', language:'JavaScript', html_url:'https://github.com/tquach48/acl-discord-bot', stargazers_count:0 },
+    { name:'EPL_AI_Summarizer', description:'Hybrid NLP pipeline that turns Premier League match reports into short, at-a-glance summaries.', language:'Python', html_url:'https://github.com/tquach48/EPL_AI_Summarizer', stargazers_count:0 },
+    { name:'LolRnPbot', description:'A League of Legends bot.', language:'Python', html_url:'https://github.com/tquach48/LolRnPbot', stargazers_count:0 },
+    { name:'NHL-Stats-Analyzer', description:'A Java tool to analyze stats for NHL teams and players.', language:'Java', html_url:'https://github.com/tquach48/NHL-Stats-Analyzer', stargazers_count:0 },
+  ];
+  const DESC = Object.fromEntries(FALLBACK.map(r => [r.name, r.description]));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function render(repos) {
+    document.getElementById('repos').innerHTML = repos.map(r => `
+      <a class="card repo reveal in" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+        <div class="top">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.7.75.75 0 1 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+          tquach48
+        </div>
+        <h3>${esc(r.name)}</h3>
+        <p>${esc(DESC[r.name] || r.description || 'No description yet.')}</p>
+        <div class="foot">
+          ${r.language ? `<span><span class="lang-dot" style="background:${LANG[r.language] || '#888'}"></span>${esc(r.language)}</span>` : ''}
+          <span>★ ${r.stargazers_count ?? 0}</span>
+          <span style="margin-left:auto;color:var(--accent)">View ↗</span>
+        </div>
+      </a>`).join('');
+  }
+
+  render(FALLBACK);
+  fetch('https://api.github.com/users/tquach48/repos?sort=updated&per_page=30')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(list => { const pub = list.filter(r => !r.fork && !r.private); if (pub.length) render(pub); })
+    .catch(() => {});
+
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
