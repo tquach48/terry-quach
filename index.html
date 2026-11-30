@@ -197,9 +197,77 @@
     .print-contact { display: block !important; }
   }
   .print-contact { display: none; font-size: 0.9rem; margin-top: 6px; }
+
+  /* ---------- motion layer (Lenis + GSAP) ---------- */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  html.motion { scroll-behavior: auto; }
+  html.motion .reveal { opacity: 1; transform: none; transition: none; }
+
+  .progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
+    background: linear-gradient(90deg, var(--accent), #b38cff, var(--accent-2));
+    transform-origin: 0 50%; transform: scaleX(0);
+  }
+  nav { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  nav.hide { transform: translateY(-100%); }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: -1; opacity: .55; }
+  .orb.o1 { width: 420px; height: 420px; top: 10vh; left: 55vw; background: rgba(124,140,255,.35); }
+  .orb.o2 { width: 360px; height: 360px; top: 60vh; left: -8vw; background: rgba(255,138,92,.22); }
+  .orb.o3 { width: 300px; height: 300px; top: 120vh; left: 70vw; background: rgba(79,209,197,.18); }
+
+  .hero { min-height: calc(100vh - 64px); display: flex; align-items: center; position: relative; }
+  .hero .wrap { width: 100%; }
+  .hero h1 .h1a { display: block; }
+  .hero h1 .grad { display: inline-block; padding-bottom: .08em; }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted);
+  }
+  .scroll-cue .line { width: 1px; height: 46px; background: linear-gradient(var(--muted), transparent); position: relative; overflow: hidden; }
+  .scroll-cue .line::after {
+    content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%;
+    background: var(--accent); animation: cue 1.8s ease-in-out infinite;
+  }
+  @keyframes cue { to { top: 110%; } }
+
+  .marquee { padding: 34px 0; overflow: hidden; border-block: 1px solid var(--border); background: rgba(255,255,255,.015); }
+  .marquee .row { display: flex; white-space: nowrap; }
+  .marquee .row + .row { margin-top: 14px; }
+  .marquee .track { display: flex; gap: 0; flex-shrink: 0; will-change: transform; }
+  .marquee .item {
+    font-family: "Space Grotesk"; font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 2.4rem);
+    padding: 0 28px; color: var(--text); display: inline-flex; align-items: center; gap: 28px;
+  }
+  .marquee .item::after { content: "✦"; color: var(--accent); font-size: .6em; }
+  .marquee .row.outline .item { color: transparent; -webkit-text-stroke: 1px rgba(232,234,242,.35); }
+  .marquee .row.outline .item::after { color: var(--accent-2); -webkit-text-stroke: 0; }
+
+  .grid, .timeline { perspective: 1200px; }
+  .tl-fill {
+    position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(var(--accent), #b38cff, var(--accent-2));
+    transform-origin: top; transform: scaleY(0); box-shadow: 0 0 12px rgba(124,140,255,.6);
+  }
+  .job::before { transition: background .4s, box-shadow .4s, transform .4s; }
+  .job.lit::before { background: var(--accent); box-shadow: 0 0 0 6px rgba(124,140,255,.18), 0 0 18px var(--accent); transform: scale(1.15); }
+  .section-head h2 .word, .contact h2 .word { will-change: transform; }
+
+  @media print {
+    .progress, .orb, .marquee, .scroll-cue { display: none !important; }
+    .card, .job, .section-head *, .hero * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+    .hero { min-height: 0; display: block; }
+  }
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
+<div class="orb o1" aria-hidden="true"></div>
+<div class="orb o2" aria-hidden="true"></div>
+<div class="orb o3" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
@@ -215,9 +283,9 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-inner">
     <span class="eyebrow"><span class="dot"></span> Software developer · Halifax, NS</span>
-    <h1>Hi, I'm Terry.<br><span class="grad">I build software, and I coach.</span></h1>
+    <h1><span class="h1a">Hi, I'm Terry.</span><span class="grad">I build software, and I coach.</span></h1>
     <p class="lead">I'm a software developer with an interest in AI, building tools that people use every day. Off the keyboard, I coach youth basketball and coach and play League of Legends esports.</p>
     <p class="print-contact">Halifax, NS · hoangmquach@gmail.com · linkedin.com/in/tquach48 · github.com/tquach48 · terryquach.ca</p>
     <div class="tags">
@@ -235,7 +303,17 @@
       </a>
     </div>
   </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<span class="line"></span></div>
 </header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="row"><div class="track">
+    <span class="item">Java</span><span class="item">Python</span><span class="item">JavaScript</span><span class="item">TypeScript</span><span class="item">SQL</span><span class="item">Node.js</span><span class="item">Supabase</span><span class="item">Google Cloud</span><span class="item">AI &amp; NLP</span>
+  </div></div>
+  <div class="row outline"><div class="track">
+    <span class="item">🏀 Halifax Hurricanes</span><span class="item">🎮 SMU Huskies Esports</span><span class="item">Top 8 Nationals</span><span class="item">Dalhousie Esports</span><span class="item">Atlantic Canada League</span><span class="item">Halifax, NS</span>
+  </div></div>
+</div>
 
 <!-- HOW I WORK -->
 <section id="how" style="padding:10px 0 30px">
@@ -468,6 +546,7 @@
           <span style="margin-left:auto;color:var(--accent)">View ↗</span>
         </div>
       </a>`).join('');
+    if (window.__onReposRendered) window.__onReposRendered();
   }
 
   render(FALLBACK);
@@ -476,9 +555,150 @@
     .then(list => { const pub = list.filter(r => !r.fork && !r.private); if (pub.length) render(pub); })
     .catch(() => {});
 
-  // Scroll reveal
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- Open-source motion libraries: GSAP (ScrollTrigger, SplitText), Lenis, vanilla-tilt -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Fallback: plain fade-in if motion libs are missing or reduced motion is on
+  if (reduce || !window.gsap || !window.ScrollTrigger) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    return;
+  }
+
+  document.documentElement.classList.add('motion');
+  gsap.registerPlugin(ScrollTrigger, ...(window.SplitText ? [SplitText] : []));
+
+  // ---- Lenis smooth scroll, driven by GSAP's ticker
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    a.addEventListener('click', e => {
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis ? lenis.scrollTo(target, { offset: id === '#top' ? 0 : -40, duration: 1.4 }) : target.scrollIntoView();
+    });
+  });
+
+  // ---- Progress bar + hide-on-scroll nav
+  gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  const nav = document.querySelector('nav');
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => nav.classList.toggle('hide', s.direction === 1 && s.scroll() > 400) });
+
+  // ---- Background orbs drift with the page
+  gsap.to('.o1', { y: -260, x: -120, scale: 1.3, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1.5 } });
+  gsap.to('.o2', { y: -420, x: 160, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 2 } });
+  gsap.to('.o3', { y: -700, x: -200, scale: 1.5, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 2.5 } });
+
+  // ---- Hero intro
+  const split = (el, type) => window.SplitText ? SplitText.create(el, { type, mask: type.includes('chars') ? 'chars' : 'words' }) : null;
+  const hero = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1 } });
+  const h1 = split('.hero h1 .h1a', 'chars');
+  hero.from('.eyebrow', { y: 20, autoAlpha: 0, duration: .8 });
+  if (h1) hero.from(h1.chars, { yPercent: 115, rotate: 10, stagger: 0.03, duration: 1 }, '-=0.5');
+  hero.from('.hero .grad', { clipPath: 'inset(0 100% 0 0)', duration: 1.3, ease: 'power3.inOut' }, '-=0.6')
+      .from('.hero .lead', { y: 24, autoAlpha: 0 }, '-=0.7')
+      .from('.hero .tag', { y: 20, autoAlpha: 0, stagger: 0.07 }, '-=0.8')
+      .from('.hero .btn', { y: 20, autoAlpha: 0, stagger: 0.08 }, '-=0.8')
+      .from('.scroll-cue', { autoAlpha: 0, y: -10 }, '-=0.6');
+
+  // Hero recedes as you scroll away
+  gsap.to('.hero-inner', { yPercent: -18, scale: .94, autoAlpha: 0, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.scroll-cue', { autoAlpha: 0, scrollTrigger: { trigger: '.hero', start: 'top top', end: '15% top', scrub: true } });
+
+  // ---- Marquee rows: loop forever, speed up and reverse with scroll velocity
+  const tracks = gsap.utils.toArray('.marquee .track');
+  tracks.forEach(t => { t.parentNode.appendChild(t.cloneNode(true)); t.parentNode.appendChild(t.cloneNode(true)); });
+  const loops = gsap.utils.toArray('.marquee .row').map((row, i) => {
+    const kids = row.querySelectorAll('.track');
+    return i % 2 === 0
+      ? gsap.to(kids, { xPercent: -100, repeat: -1, duration: 28, ease: 'none' })
+      : gsap.fromTo(kids, { xPercent: -100 }, { xPercent: 0, repeat: -1, duration: 34, ease: 'none' });
+  });
+  const skew = gsap.quickTo('.marquee .row', 'skewX', { duration: .4, ease: 'power3' });
+  ScrollTrigger.create({
+    trigger: '.marquee', start: 'top bottom', end: 'bottom top',
+    onUpdate: s => {
+      const v = s.getVelocity();
+      const boost = 1 + Math.min(Math.abs(v) / 250, 8);
+      loops.forEach(l => {
+        gsap.killTweensOf(l, 'timeScale');
+        gsap.timeline().to(l, { timeScale: s.direction * boost, duration: .15 })
+                       .to(l, { timeScale: s.direction, duration: 1.2, ease: 'power2.out' });
+      });
+      skew(gsap.utils.clamp(-8, 8, v / -200));
+      gsap.delayedCall(.15, () => skew(0));
+    }
+  });
+
+  // ---- Section headings: words rise out of a mask
+  gsap.utils.toArray('.section-head, .contact').forEach(head => {
+    const h2 = head.querySelector('h2');
+    const s = h2 && split(h2, 'words');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 85%' } });
+    const kicker = head.querySelector('.kicker');
+    if (kicker) tl.from(kicker, { x: -30, autoAlpha: 0, duration: .6, ease: 'power3.out' });
+    if (s) tl.from(s.words, { yPercent: 110, stagger: .06, duration: .9, ease: 'expo.out' }, '-=0.3');
+    const p = head.querySelector(':scope > p');
+    if (p) tl.from(p, { y: 16, autoAlpha: 0, duration: .7, ease: 'power3.out' }, '-=0.6');
+  });
+
+  // ---- Cards: flip up in staggered batches
+  const tilt = els => { if (canHover && window.VanillaTilt) VanillaTilt.init(els, { max: 7, speed: 700, glare: true, 'max-glare': .12, scale: 1.015 }); };
+  window.__animateCards = (selector) => {
+    const cards = gsap.utils.toArray(selector).filter(c => !c.dataset.anim);
+    cards.forEach(c => c.dataset.anim = '1');
+    gsap.set(cards, { y: 70, rotateX: -14, autoAlpha: 0, transformOrigin: '50% 100%' });
+    ScrollTrigger.batch(cards, {
+      start: 'top 90%', once: true,
+      onEnter: batch => gsap.to(batch, { y: 0, rotateX: 0, autoAlpha: 1, stagger: .12, duration: 1, ease: 'expo.out',
+        clearProps: 'transform', onComplete() { tilt(this.targets().filter(el => el.matches('.feature, .repo, #how .card'))); } })
+    });
+  };
+  window.__animateCards('#how .card, .grid > .card, #resume > .wrap > .card');
+
+  // ---- Résumé timeline: line draws as you scroll, dots light up, jobs slide in
+  gsap.utils.toArray('.timeline').forEach(tl => {
+    const fill = document.createElement('div'); fill.className = 'tl-fill'; tl.prepend(fill);
+    gsap.to(fill, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 60%', scrub: .5 } });
+    tl.querySelectorAll('.job').forEach(job => {
+      gsap.from(job, { x: 80, autoAlpha: 0, rotateY: -10, duration: 1, ease: 'expo.out', clearProps: 'transform',
+        scrollTrigger: { trigger: job, start: 'top 85%' } });
+      ScrollTrigger.create({ trigger: job, start: 'top 62%', onToggle: s => job.classList.toggle('lit', s.isActive || s.progress === 1), end: 'max' });
+    });
+  });
+
+  // ---- Coaching: big background emoji drift and spin
+  gsap.utils.toArray('.bg-emoji').forEach(e => gsap.fromTo(e, { yPercent: 40, rotate: -20 }, { yPercent: -50, rotate: 25, ease: 'none',
+    scrollTrigger: { trigger: e.closest('.card'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  // ---- Contact panel zooms open
+  gsap.from('.contact', { scale: .82, borderRadius: 80, autoAlpha: .3, ease: 'none',
+    scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'center 60%', scrub: true } });
+
+  // Repos arrive later from the GitHub API
+  window.__onReposRendered = () => { window.__animateCards('#repos .repo'); ScrollTrigger.refresh(); };
+  window.__onReposRendered();
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
 </script>
 </body>
 </html>
