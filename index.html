@@ -508,16 +508,17 @@
   const FALLBACK = [
     { name:'acl-discord-bot', description:'', language:'JavaScript', html_url:'https://github.com/tquach48/acl-discord-bot' },
     { name:'EPL_AI_Summarizer', description:'', language:'Python', html_url:'https://github.com/tquach48/EPL_AI_Summarizer' },
-    { name:'LolRnPbot', description:'', language:'Python', html_url:'https://github.com/tquach48/LolRnPbot' },
     { name:'NHL-Stats-Analyzer', description:'', language:'Java', html_url:'https://github.com/tquach48/NHL-Stats-Analyzer' },
   ];
   const DESC = {
     'acl-discord-bot': 'The Atlantic Canada League Discord bot: match reminders, live alerts and final scores, driven by Supabase Realtime.',
     'EPL_AI_Summarizer': 'Hybrid NLP pipeline that turns Premier League match reports into short, at-a-glance summaries.',
-    'LolRnPbot': 'A League of Legends bot.',
     'NHL-Stats-Analyzer': 'A Java tool to analyze stats for NHL teams and players.',
     'terry-quach': 'This website.',
   };
+  const HIDE = new Set(['LolRnPbot']);   // public, but not shown here
+  const PIN = ['acl-discord-bot'];       // always listed first
+  const order = r => { const i = PIN.indexOf(r.name); return i < 0 ? PIN.length : i; };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function render(repos) {
@@ -534,7 +535,13 @@
   render(FALLBACK);
   fetch('https://api.github.com/users/tquach48/repos?sort=updated&per_page=30')
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(list => { const pub = list.filter(r => !r.fork && !r.private); if (pub.length) render(pub); })
+    .then(list => {
+      const pub = list.filter(r => !r.fork && !r.private && !HIDE.has(r.name))
+        .map((r, i) => ({ r, i }))
+        .sort((a, b) => order(a.r) - order(b.r) || a.i - b.i)   // stable: pinned first, then most recently updated
+        .map(x => x.r);
+      if (pub.length) render(pub);
+    })
     .catch(() => {});
 </script>
 
