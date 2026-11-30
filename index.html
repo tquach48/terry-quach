@@ -508,15 +508,13 @@
   const FALLBACK = [
     { name:'acl-discord-bot', description:'', language:'JavaScript', html_url:'https://github.com/tquach48/acl-discord-bot' },
     { name:'EPL_AI_Summarizer', description:'', language:'Python', html_url:'https://github.com/tquach48/EPL_AI_Summarizer' },
-    { name:'NHL-Stats-Analyzer', description:'', language:'Java', html_url:'https://github.com/tquach48/NHL-Stats-Analyzer' },
   ];
   const DESC = {
     'acl-discord-bot': 'The Atlantic Canada League Discord bot: match reminders, live alerts and final scores, driven by Supabase Realtime.',
     'EPL_AI_Summarizer': 'Hybrid NLP pipeline that turns Premier League match reports into short, at-a-glance summaries.',
-    'NHL-Stats-Analyzer': 'A Java tool to analyze stats for NHL teams and players.',
     'terry-quach': 'This website.',
   };
-  const HIDE = new Set(['LolRnPbot']);   // public, but not shown here
+  const HIDE = new Set(['LolRnPbot', 'NHL-Stats-Analyzer']);   // public, but not shown here
   const PIN = ['acl-discord-bot'];       // always listed first
   const order = r => { const i = PIN.indexOf(r.name); return i < 0 ? PIN.length : i; };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
