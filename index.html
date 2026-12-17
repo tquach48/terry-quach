@@ -21,12 +21,13 @@
     --max: 1160px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.65;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
   }
+  h1, h2, h3, p, li, a { overflow-wrap: break-word; }
   /* film grain for texture */
   body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06; mix-blend-mode: overlay;
@@ -126,14 +127,14 @@
   .item-row li::before { content: "—"; position: absolute; left: 0; color: var(--dim); }
   @media (max-width: 760px) { .item-row { grid-template-columns: 1fr; gap: 6px; } }
 
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; margin-top: 90px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 60px; margin-top: 90px; }
   .facts h4 { font-family: "Space Grotesk"; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 18px; font-weight: 600; }
   .edu + .edu { margin-top: 18px; }
   .edu strong { font-family: "Space Grotesk"; font-size: 1.25rem; font-weight: 600; display: block; }
   .edu p { color: var(--muted); }
-  .skillwords { font-family: "Space Grotesk"; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.6; }
+  .skillwords { font-family: "Space Grotesk"; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.6; display: flex; flex-wrap: wrap; column-gap: .45em; }
   .skillwords span { white-space: nowrap; }
-  .skillwords span:not(:last-child)::after { content: " / "; color: var(--dim); }
+  .skillwords span:not(:last-child)::after { content: " /"; color: var(--dim); }
   .small { font-size: .9rem; color: var(--muted); }
   .earlier { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 900px; }
   .earlier h4 { margin-bottom: 10px; }
