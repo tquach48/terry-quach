@@ -176,6 +176,8 @@
   .rn { font-family: "Space Grotesk"; color: var(--dim); }
   .rname { font-family: "Space Grotesk"; font-weight: 600; font-size: clamp(1.15rem, 2.2vw, 1.6rem); word-break: break-word; transition: translate .4s cubic-bezier(.2,.7,.2,1); }
   .repo-row:hover .rname { translate: 8px 0; }
+  .rname small { display: block; font-family: Inter, sans-serif; font-weight: 500; font-size: .85rem; color: var(--accent); margin-top: 4px; }
+  .repos-title { margin-top: 110px; }
   .rdesc { color: var(--muted); font-size: .95rem; }
   .rlang { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
   .lang-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -464,8 +466,34 @@
 <!-- 04 PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="sec-label reveal"><span class="n">04</span><span>Open source</span><span class="rule"></span></div>
-    <h2 class="big reveal">Public repositories</h2>
+    <div class="sec-label reveal"><span class="n">04</span><span>Projects</span><span class="rule"></span></div>
+    <h2 class="big reveal">Live sites</h2>
+    <p class="sub reveal">Things I've built that you can use right now.</p>
+    <div class="index" id="sites">
+      <a class="repo-row" href="https://playacl.ca" target="_blank" rel="noopener">
+        <span class="rn">01</span>
+        <span class="rname">Atlantic Canada League<small>playacl.ca</small></span>
+        <span class="rdesc">The home of a volunteer-run League of Legends circuit for players across Atlantic Canada.</span>
+        <span class="rlang">Esports</span>
+        <span class="rarrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="repo-row" href="https://arcade.playacl.ca" target="_blank" rel="noopener">
+        <span class="rn">02</span>
+        <span class="rname">ACL Arcade<small>arcade.playacl.ca</small></span>
+        <span class="rdesc">League of Legends mini games: Kitbash, Kit Guessr, Higher or Lower, a tier list maker and more.</span>
+        <span class="rlang">Games</span>
+        <span class="rarrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="repo-row" href="https://hurricanes.terryquach.ca" target="_blank" rel="noopener">
+        <span class="rn">03</span>
+        <span class="rname">Halifax Hurricanes<small>hurricanes.terryquach.ca</small></span>
+        <span class="rdesc">Team hub for the U16 boys I coach: schedule, results and practice plans.</span>
+        <span class="rlang">Basketball</span>
+        <span class="rarrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <h2 class="big reveal repos-title">Public repositories</h2>
     <p class="sub reveal">Pulled live from <a href="https://github.com/tquach48" target="_blank" rel="noopener">github.com/tquach48</a>.</p>
     <div class="index" id="repos"></div>
   </div>
@@ -669,6 +697,12 @@
   const cb = document.querySelector('.contact-big');
   gsap.from(cb.children, { yPercent: 60, autoAlpha: 0, rotate: 4, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: cb, start: 'top 85%' } });
   gsap.from('.email-link, .contact-actions', { y: 30, autoAlpha: 0, stagger: .1, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.email-link', start: 'top 92%' } });
+
+  // Live sites rows
+  const sites = gsap.utils.toArray('#sites .repo-row');
+  gsap.set(sites, { autoAlpha: 0, y: 30 });
+  ScrollTrigger.batch(sites, { start: 'top 92%', once: true,
+    onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, stagger: .09, duration: .9, ease: 'expo.out' }) });
 
   // Repo index rows (re-run when GitHub data arrives)
   window.__onReposRendered = () => {
